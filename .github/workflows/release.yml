@@ -8,9 +8,12 @@ name: release
 # secrets GPG_PRIVATE_KEY (an ASCII-armoured private key) and GPG_PASSPHRASE exist, the checksums are signed and the signature is
 # attached as ..._SHA256SUMS.sig; see README, "Releasing".
 
+# auto-release.yml starts this on the tag it pushes after a green main (a tag pushed with the workflow's own token
+# starts nothing by itself); a run started on a branch stops at the first step.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,6 +22,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+      - name: Only on a tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "Run this on a v* tag, not on ${{ github.ref_name }}" >&2
+          exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
