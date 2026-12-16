@@ -6,7 +6,7 @@ name: release
 #
 # The Terraform Registry only takes a release whose SHA256SUMS file is signed with a GPG key registered in it. When the repository
 # secrets GPG_PRIVATE_KEY (an ASCII-armoured private key) and GPG_PASSPHRASE exist, the checksums are signed and the signature is
-# attached as ..._SHA256SUMS.sig; see README, "Releasing".
+# attached as ..._SHA256SUMS.sig; see DEVELOPMENT.md, "Releasing".
 
 # auto-release.yml starts this on the tag it pushes after a green main (a tag pushed with the workflow's own token
 # starts nothing by itself); a run started on a branch stops at the first step.
